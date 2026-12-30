@@ -1,6 +1,6 @@
 # CommentsPress website
 
-The home page and documentation of [CommentsPress](https://github.com/funktechno/CommentsPress), built with [Hugo](https://gohugo.io/).
+The home page and documentation of [CommentsPress](https://github.com/commentspress/CommentsPress), built with [Hugo](https://gohugo.io/).
 
 ## Working on it
 
