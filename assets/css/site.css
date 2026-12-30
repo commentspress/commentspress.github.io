@@ -11,6 +11,9 @@
   --accent: #c81e22;
   --accent-hover: #a9171b;
   --link: #b3191d;
+  --code-word: #1d5a9e;
+  --code-string: #1c6b3c;
+  --code-value: #85480a;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
 }
@@ -26,6 +29,9 @@
     --accent: #d32a2e;
     --accent-hover: #b92226;
     --link: #ff9a94;
+    --code-word: #8ab8f5;
+    --code-string: #8fce9b;
+    --code-value: #e5b567;
   }
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -47,6 +53,11 @@ code { overflow-wrap: anywhere; }
 :not(pre) > code { padding: .1em .3em; background: var(--code); border-radius: 4px; }
 pre { overflow-x: auto; padding: .875rem 1rem; background: var(--code); border: 1px solid var(--border); border-radius: 6px; line-height: 1.55; }
 pre code { overflow-wrap: normal; }
+.chroma :is(.k, .kd, .kn, .kr) { color: var(--code-word); }
+.chroma :is(.s, .s1, .s2, .sb, .sr) { color: var(--code-string); }
+.chroma :is(.kc, .kt, .mi, .mf, .mh, .na, .nv) { color: var(--code-value); }
+.chroma :is(.nt, .nc, .nd) { color: var(--link); }
+.chroma :is(.c, .c1, .cm) { color: var(--muted); font-style: italic; }
 .skip { position: absolute; left: -999rem; }
 .skip:focus { left: 1rem; top: .5rem; z-index: 1; padding: .5rem .75rem; background: var(--bg); }
 
@@ -111,6 +122,7 @@ pre code { overflow-wrap: normal; }
 .preview, .file { margin: 0 0 1rem; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
 .preview > div { min-height: 8rem; padding: 1rem; }
 .file .caption { font-family: var(--mono); }
+.highlight { margin: 0; }
 .file pre { max-height: 40rem; margin: 0; border: 0; border-radius: 0; }
 .file pre:focus-visible { outline-offset: -3px; }
 .table { overflow-x: auto; }
