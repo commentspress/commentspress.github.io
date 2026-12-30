@@ -1,0 +1,4 @@
+<figure class="file">
+  <figcaption class="caption">{{ .Get 0 }}</figcaption>
+  <pre tabindex="0"><code>{{ readFile (printf "components/%s" (.Get 0)) }}</code></pre>
+</figure>

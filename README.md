@@ -5,12 +5,16 @@ The home page and documentation of [CommentsPress](https://github.com/funktechno
 ## Working on it
 
 ```bash
+npm ci
+npm run previews
 hugo server
 ```
 
+`npm run previews` builds the React and Vue previews from `previews/` into `static/previews/`. They run the files in `components/`, which are also the ones the pages show. Run it again after changing one.
+
 The documentation is in `content/docs/`, one file per page. The home page is `layouts/home.html`. Pictures go in `assets/img/` and are taken at 1.5 times their size on the page, so text in them stays sharp.
 
-Before pushing, check that every link works:
+Before pushing, check that every link works. If you changed a component, try it on a real install too, by setting `HOST` in `components/commentspress.js`:
 
 ```bash
 hugo --minify --baseURL http://localhost/

@@ -18,6 +18,11 @@
 <link rel="icon" href="{{ relURL "favicon.ico" }}" sizes="32x32">
 <link rel="apple-touch-icon" href="{{ relURL "apple-touch-icon.png" }}">
 {{ with resources.Get "css/site.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}
+{{ with .Params.previews -}}
+{{ $script := printf "static/previews/%s.js" . }}{{ if not (fileExists $script) }}{{ errorf "no previews yet, run: npm ci && npm run previews" }}{{ end -}}
+<link rel="stylesheet" href="{{ relURL "previews/previews.css" }}?v={{ readFile "static/previews/previews.css" | md5 }}">
+<script type="module" src="{{ relURL (printf "previews/%s.js" .) }}?v={{ readFile $script | md5 }}"></script>
+{{ end -}}
 </head>
 <body>
 <a class="skip" href="#content">Skip to the content</a>

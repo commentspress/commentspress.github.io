@@ -14,7 +14,7 @@ for (const [file, html] of text) {
   const body = html.replace(/<pre[\s\S]*?<\/pre>/g, '');
   for (const [, , url] of body.matchAll(/ (href|src)="?([^" >]+)/g)) {
     if (/^(https?:|mailto:|data:)/.test(url)) continue;
-    const [path, part] = url.split('#');
+    const [path, part] = url.replace(/\?[^#]*/, '').split('#');
     let target = file;
     if (path) {
       if (!path.startsWith(base)) { wrong.push(`${file}: ${url} is outside ${base}`); continue; }
