@@ -8,7 +8,7 @@ description: Put CommentsPress on your own hosting with the install page or from
 
 - PHP 7.4 or newer
 - A MySQL, MariaDB, PostgreSQL or SQLite database, with its PDO extension (`pdo_mysql`, `pdo_pgsql` or `pdo_sqlite`)
-- About 15 MB of space
+- About 2 MB of space, plus the database
 
 Use HTTPS on a public site. People sign in here, and browsers block comments served over plain HTTP on an HTTPS page.
 
