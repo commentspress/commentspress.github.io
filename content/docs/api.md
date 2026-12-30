@@ -89,6 +89,7 @@ A browser may only read the answers from the addresses listed under **Websites t
 | `POST /contact` | Anyone | Sends a [contact message](chat.md) |
 
 Your own install has a page at `/docs/` where you can try each request. Sign in first.
+You can turn that page off in **Settings**, under **API documentation**. The API keeps working.
 
 ## Errors and limits
 
