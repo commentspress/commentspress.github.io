@@ -17,16 +17,16 @@ curl "http://commentspress.atwebpages.com/api/v1/pages/example-article/comments?
   "data": [
     {
       "id": "e32c0f871cd64af781255620225db945",
-      "commentText": "Does this work on a static site? Mine is built with Jekyll.",
-      "parentId": null,
-      "displayName": "Ana",
+      "body": "Does this work on a static site? Mine is built with Jekyll.",
+      "parent_id": null,
+      "display_name": "Ana",
       "created_at": "2026-12-30 02:25:07",
       "children": [
         {
           "id": "7cd69048c8972aa8092c59ee1c676f12",
-          "commentText": "Yes, it is one script tag. I use it on Hugo.",
-          "parentId": "e32c0f871cd64af781255620225db945",
-          "displayName": "Ben",
+          "body": "Yes, it is one script tag. I use it on Hugo.",
+          "parent_id": "e32c0f871cd64af781255620225db945",
+          "display_name": "Ben",
           "created_at": "2026-12-30 02:45:07"
         }
       ]
@@ -59,7 +59,7 @@ curl http://commentspress.atwebpages.com/api/v1/pages/example-article/comments \
     -d '{"body": "Posted through the API."}'
 ```
 
-Add `parentId` to make it a reply. Where guests may comment, leave out the token and send `name` and `email` with the `body`.
+Add `parent_id` to make it a reply. Where guests may comment, leave out the token and send `name` and `email` with the `body`.
 
 ## Choosing the site
 
@@ -80,7 +80,7 @@ A browser may only read the answers from the addresses listed under **Websites t
 | `PATCH /comments/{id}` | Its author | Changes the `body` |
 | `DELETE /comments/{id}` | Its author or a moderator | Deletes it |
 | `POST /comments/{id}/vote` | Signed in | `value` is 1, 0 or -1 |
-| `POST /comments/{id}/flag` | Signed in | `type` is `spam` or `offensive`, with an optional `message` |
+| `POST /comments/{id}/flag` | Signed in | `type` is `spam` or `offensive`, with an optional `message` of up to 255 characters |
 | `GET /moderation/queue` | Moderator | Comments that are not approved |
 | `GET /moderation/flagged` | Moderator | Reported comments |
 | `POST /comments/{id}/approve` | Moderator | Shows a comment |
@@ -100,4 +100,4 @@ Errors have a code for your program and a message for people:
 
 One address can send 60 changes a minute. After that the answer is `429` until the minute is over. The headers `X-RateLimit-Limit` and `X-RateLimit-Remaining` show where you are.
 
-The source has small examples in [React](https://github.com/funktechno/CommentsPress/tree/main/examples/react) and [Vue](https://github.com/funktechno/CommentsPress/tree/main/examples/vue).
+For ready-made components, see [React](react.md) and [Vue](vue.md).

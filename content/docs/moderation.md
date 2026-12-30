@@ -33,7 +33,7 @@ Comments reported as spam or offensive are listed under **Flagged**, with the re
 
 ![A comment reported as spam, with approve, reject and delete buttons](flagged.png)
 
-The embedded comments have no report button yet. Reports come in through the [API](api.md).
+Signed-in readers have a **report** link under each comment. Approving, rejecting or deleting the comment settles its reports.
 
 ## Closing a page
 

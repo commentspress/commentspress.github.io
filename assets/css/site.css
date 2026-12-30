@@ -107,6 +107,12 @@ pre code { overflow-wrap: normal; }
 .index dt { font-weight: 700; }
 .index dd { margin: 0 0 1rem; color: var(--muted); }
 .after { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); }
+.caption { margin: 0; padding: .375rem 1rem; border-bottom: 1px solid var(--border); color: var(--muted); font-size: .875rem; }
+.preview, .file { margin: 0 0 1rem; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.preview > div { min-height: 8rem; padding: 1rem; }
+.file .caption { font-family: var(--mono); }
+.file pre { max-height: 40rem; margin: 0; border: 0; border-radius: 0; }
+.file pre:focus-visible { outline-offset: -3px; }
 .table { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: .9375rem; }
 th, td { padding: .5rem .75rem .5rem 0; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }

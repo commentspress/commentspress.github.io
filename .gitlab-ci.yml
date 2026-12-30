@@ -17,6 +17,7 @@ default:
   timeout: 10m
 
 stages:
+  - previews
   - build
   - check
   - deploy
@@ -26,9 +27,22 @@ stages:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
 
+previews:
+  <<: *rules
+  stage: previews
+  image: node:22-alpine
+  script:
+    - npm ci
+    - npm run previews
+  artifacts:
+    paths:
+      - static/previews
+    expire_in: 1 day
+
 build:
   <<: *rules
   stage: build
+  needs: [previews]
   image:
     name: ghcr.io/gohugoio/hugo:v0.163.3
     entrypoint: [""]

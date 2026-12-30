@@ -12,10 +12,10 @@ The account made during the install can do everything. To give someone else a ro
 | Role | On that site |
 | --- | --- |
 | Author | Comments like anyone else, but guests cannot use their email address |
-| Moderator | Also approves, rejects and deletes comments |
-| Admin | The same as a moderator for now |
+| Moderator | Also approves, rejects and deletes comments, and answers chats |
+| Admin | Also sees the contact messages and manages the pages |
 
-These roles count for one site only. For now they work through the [API](api.md): the admin pages open only for accounts with rights on the whole install.
+These roles count for one site only. The admin pages show moderators and admins the parts they can use, for their own sites.
 
 ## Email
 

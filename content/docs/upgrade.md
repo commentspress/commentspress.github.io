@@ -15,9 +15,9 @@ Two things are worth keeping:
 
 1. Make a backup.
 2. Download the [latest release](https://github.com/funktechno/CommentsPress/releases/latest) and copy its files over the old ones. The release does not contain your `config/db.php` or `config/connections.php`, so your settings stay.
-3. Sign in and press **Update the database** on the dashboard, if it is there. On the command line, `php install/upgrade.php` does the same.
+3. Sign in and press **Finish the upgrade** on the dashboard, if it is there. It updates the database and deletes files the new version no longer has. On the command line, `php install/upgrade.php` does the same.
 
-Running the update twice does no harm. Your comments, settings and sign-ins are kept.
+Running the upgrade twice does no harm. Your comments, settings and sign-ins are kept.
 
 ## Move to another server
 
