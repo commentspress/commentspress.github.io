@@ -12,5 +12,8 @@ enableRobotsTXT = true
   demo = 'http://commentspress.atwebpages.com/'
   demoPage = 'http://commentspress.atwebpages.com/examples/iframe.html'
 
+[markup.highlight]
+  noClasses = false
+
 [markup.goldmark.renderHooks.link]
   useEmbedded = 'always'
