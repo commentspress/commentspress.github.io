@@ -1,5 +1,5 @@
 # The build passes the real address with --baseURL.
-baseURL = 'https://funktechno.github.io/commentspress-website/'
+baseURL = 'https://commentspress.github.io/'
 locale = 'en'
 title = 'CommentsPress'
 disableKinds = ['taxonomy', 'term', 'rss']
@@ -7,8 +7,8 @@ enableRobotsTXT = true
 
 [params]
   description = 'Open-source comments for any website. Install it on your own PHP hosting and keep the comments in your own database.'
-  repo = 'https://github.com/funktechno/CommentsPress'
-  download = 'https://github.com/funktechno/CommentsPress/releases/latest'
+  repo = 'https://github.com/commentspress/CommentsPress'
+  download = 'https://github.com/commentspress/CommentsPress/releases/latest'
   demo = 'http://commentspress.atwebpages.com/'
   demoPage = 'http://commentspress.atwebpages.com/examples/iframe.html'
 

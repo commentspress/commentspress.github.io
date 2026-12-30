@@ -14,7 +14,7 @@ Use HTTPS on a public site. People sign in here, and browsers block comments ser
 
 ## With the install page
 
-1. Download the zip file of the [latest release](https://github.com/funktechno/CommentsPress/releases/latest) and unpack it into your web space. A subdomain such as `comments.example.com` or a folder both work.
+1. Download the zip file of the [latest release](https://github.com/commentspress/CommentsPress/releases/latest) and unpack it into your web space. A subdomain such as `comments.example.com` or a folder both work.
 2. Open that address with `/install/` at the end.
 3. Choose the kind of database and enter its details. For SQLite this is only a file name.
 4. Enter an email address and password for the admin account. The password needs at least 8 characters, with a small and a capital letter, a number and a symbol.
