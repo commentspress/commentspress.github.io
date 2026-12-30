@@ -1,0 +1,93 @@
+{{ define "main" }}
+<div class="wrap intro">
+  <div>
+    <h1>Comments for any website, kept in your own database</h1>
+    <p>CommentsPress is free software you install on your own PHP hosting. A script tag puts the comments on your page, and nobody else holds the data.</p>
+    <p class="actions">
+      <a class="button" href="{{ site.Params.demo }}">Try the demo</a>
+      <a class="button plain" href="{{ relref . "/docs/install" }}">Install it</a>
+    </p>
+  </div>
+  {{ partial "shot.html" (dict "file" "comments.png" "eager" true "alt" "Comments under an article: a form for guests, a sign-in button, and replies under each comment") }}
+</div>
+
+<section class="wrap part split">
+  <div>
+    <h2>Two lines on the page</h2>
+    <p>The comments load in a frame that grows with the thread. It works on a static site too, where each post gets a thread of its own.</p>
+    <p><a href="{{ relref . "/docs/embed" }}">Add comments to a page</a></p>
+  </div>
+<pre tabindex="0"><code>&lt;div id="commentspress"&gt;&lt;/div&gt;
+&lt;script src="https://comments.example.com/public/embed.js"
+        data-client="blog"
+        data-slug="my-first-post"&gt;&lt;/script&gt;</code></pre>
+</section>
+
+<section class="wrap part split">
+  <div>
+    <h2>You decide what readers see</h2>
+    <p>Show comments straight away, or hold them until someone approves them. Comments full of links or with words you have banned are held in either case.</p>
+    <p><a href="{{ relref . "/docs/moderation" }}">How moderation works</a></p>
+  </div>
+  {{ partial "shot.html" (dict "file" "review.png" "alt" "The list of comments to review, each with approve, reject and delete buttons") }}
+</section>
+
+<section class="wrap part">
+  <h2>What else is in it</h2>
+  <dl class="features">
+    <div><dt>Several websites from one install</dt><dd>Each has its own comments, settings, colours and moderators.</dd></div>
+    <div><dt>Guests or accounts</dt><dd>Let anyone comment with a name and email, or ask them to sign in first.</dd></div>
+    <div><dt>Sign-in with other services</dt><dd>Google, Facebook, GitHub, Microsoft or your own OpenID Connect server.</dd></div>
+    <div><dt>Your colours, light or dark</dt><dd>Set them per website, or add your own CSS.</dd></div>
+    <div><dt>Contact form and chat</dt><dd>Messages arrive in the same admin pages. The chat can answer common questions by itself.</dd></div>
+    <div><dt>A JSON API</dt><dd>Build your own comment section in React, Vue or anything that can make a request.</dd></div>
+  </dl>
+</section>
+
+<section class="wrap part">
+  <h2>Questions</h2>
+  <ul class="thread">
+    <li>
+      <h3>What hosting does it need?</h3>
+      <ul><li>
+        <p>PHP 7.4 or newer and a MySQL, MariaDB, PostgreSQL or SQLite database. There is nothing to compile and no command line is needed, so ordinary shared hosting will do.</p>
+      </li></ul>
+    </li>
+    <li>
+      <h3>Can I use it on a static site?</h3>
+      <ul><li>
+        <p>Yes. Your site stays static and the comments come from wherever you installed CommentsPress.</p>
+        <ul>
+          <li>
+            <h3>What if I move a post to another address?</h3>
+            <ul><li>
+              <p>Threads are named after the page address unless you name them. Give the post a fixed <code>data-slug</code> and its comments move with it.</p>
+            </li></ul>
+          </li>
+        </ul>
+      </li></ul>
+    </li>
+    <li>
+      <h3>Can I bring my comments from Disqus?</h3>
+      <ul><li>
+        <p>Not yet. There is no importer, so you would start with empty threads.</p>
+      </li></ul>
+    </li>
+    <li>
+      <h3>What does it cost?</h3>
+      <ul><li>
+        <p>Nothing. It is open source under the MIT license, and there is no paid version.</p>
+      </li></ul>
+    </li>
+  </ul>
+</section>
+
+<section class="wrap part">
+  <h2>Get it</h2>
+  <p>Download the latest version, upload it to your web space and open it in a browser. The install page asks for the database and the first account.</p>
+  <p class="actions">
+    <a class="button" href="{{ site.Params.download }}">Download</a>
+    <a class="button plain" href="{{ relref . "/docs/install" }}">Read how to install it</a>
+  </p>
+</section>
+{{ end }}

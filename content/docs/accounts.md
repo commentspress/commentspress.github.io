@@ -1,0 +1,45 @@
+---
+title: Accounts and sign-in
+linkTitle: Accounts
+weight: 50
+description: Roles, signing in with Google or GitHub, password resets and blocking.
+---
+
+## Roles
+
+The account made during the install can do everything. To give someone else a role, open **Roles**, enter the email address of their account, and choose a site and a role.
+
+| Role | On that site |
+| --- | --- |
+| Author | Comments like anyone else, but guests cannot use their email address |
+| Moderator | Also approves, rejects and deletes comments |
+| Admin | The same as a moderator for now |
+
+These roles count for one site only. For now they work through the [API](api.md): the admin pages open only for accounts with rights on the whole install.
+
+## Email
+
+Sending email is off until you turn it on under **Settings**. Choose the server's own mail, an SMTP server or SendGrid, then press **Save and send a test**.
+
+Password resets also need the **Address of this site** on the same page. New installs fill it in. Once both are set, the sign-in page shows **Forgot your password?**
+
+## Signing in with other services
+
+People can sign in with Google, Facebook, GitHub, Microsoft or an OpenID Connect server of your own. For each one:
+
+1. Open **Settings**, then **Set up providers**. The page shows a redirect address such as `https://comments.example.com/accounts/?action=oauth_callback`.
+2. Register an application with the service and give it that address.
+3. Copy the ID and secret it gives you into CommentsPress, and save.
+
+A button for the service then appears on the sign-in page and in the comments. The applications are registered here:
+
+- Google: [Google Cloud console](https://console.cloud.google.com/apis/credentials), as an OAuth client for a web application
+- Facebook: [Meta for Developers](https://developers.facebook.com/apps/), with Facebook Login
+- GitHub: [Developer settings](https://github.com/settings/developers), as an OAuth app
+- Microsoft: [Entra admin center](https://entra.microsoft.com/), under app registrations. Add the optional claims `email` and `xms_edov` to the ID token, or nobody can sign in.
+
+Someone who already has an account with the same email address gets that account, provided the service has checked the address.
+
+## Blocking someone
+
+Enter their email address under **Block an account** on the **Roles** page. They are signed out everywhere and cannot sign in again until you unblock them. Their comments stay. If a site allows guests, they can still comment there as a guest.

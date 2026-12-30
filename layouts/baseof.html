@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{ $title := cond .IsHome "CommentsPress: comments you host yourself" (printf "%s - CommentsPress" .Title) -}}
+{{ $description := or .Description site.Params.description -}}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $description }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ absURL "social.png" }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{ relURL "logo.svg" }}" type="image/svg+xml">
+<link rel="icon" href="{{ relURL "favicon.ico" }}" sizes="32x32">
+<link rel="apple-touch-icon" href="{{ relURL "apple-touch-icon.png" }}">
+{{ with resources.Get "css/site.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="{{ relURL "" }}"><img src="{{ relURL "logo.svg" }}" alt="" width="32" height="32">CommentsPress</a>
+    <nav aria-label="Main">
+      <a href="{{ relref . "/docs" }}"{{ if eq .Section "docs" }} aria-current="{{ cond .IsSection "page" "true" }}"{{ end }}>Documentation</a>
+      <a href="{{ site.Params.demo }}">Demo</a>
+      <a href="{{ site.Params.download }}">Download</a>
+      <a href="{{ site.Params.repo }}">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="content" tabindex="-1">
+{{ block "main" . }}{{ end }}
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>CommentsPress is free software under the <a href="{{ site.Params.repo }}/blob/main/LICENSE">MIT license</a>.</p>
+    <p><a href="{{ site.Params.repo }}/issues">Report a problem</a></p>
+  </div>
+</footer>
+</body>
+</html>

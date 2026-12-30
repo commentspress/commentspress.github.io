@@ -1,0 +1,5 @@
+{{- /* A picture from assets/img. Takes file, alt, and eager for one at the top of a page. */ -}}
+{{- $img := resources.Get (printf "img/%s" .file) -}}
+{{- if not $img }}{{ errorf "missing picture %s" .file }}{{ end -}}
+{{- $webp := $img.Process "webp q90" -}}
+<img class="shot" src="{{ $webp.RelPermalink }}" alt="{{ .alt }}" width="{{ div $img.Width 1.5 | math.Round }}" height="{{ div $img.Height 1.5 | math.Round }}"{{ if not .eager }} loading="lazy"{{ end }}>

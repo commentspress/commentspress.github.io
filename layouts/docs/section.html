@@ -1,0 +1,15 @@
+{{ define "main" }}
+<div class="wrap docs">
+  {{ partial "docs-nav.html" . }}
+  <article class="prose">
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+    <dl class="index">
+    {{ range .RegularPages.ByWeight }}
+      <dt><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></dt>
+      <dd>{{ .Description }}</dd>
+    {{ end }}
+    </dl>
+  </article>
+</div>
+{{ end }}

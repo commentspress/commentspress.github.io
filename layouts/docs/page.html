@@ -1,0 +1,10 @@
+{{ define "main" }}
+<div class="wrap docs">
+  {{ partial "docs-nav.html" . }}
+  <article class="prose">
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+    <p class="after">Something wrong or missing here? <a href="{{ site.Params.repo }}/issues">Open an issue</a>.</p>
+  </article>
+</div>
+{{ end }}

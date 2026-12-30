@@ -1,0 +1,124 @@
+/* Colours are the ones the app uses, so its pictures sit naturally on the page. */
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --band: #f5f5f4;
+  --code: #f5f5f4;
+  --text: #1f2430;
+  --muted: #5b6270;
+  --border: #dcdcd8;
+  --thread: #c9c9c4;
+  --accent: #c81e22;
+  --accent-hover: #a9171b;
+  --link: #b3191d;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111318;
+    --band: #1a1d24;
+    --code: #1a1d24;
+    --text: #e8e9ec;
+    --muted: #a3a9b6;
+    --border: #30353f;
+    --thread: #474d59;
+    --accent: #d32a2e;
+    --accent-hover: #b92226;
+    --link: #ff9a94;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 1rem; }
+body { display: flex; flex-direction: column; min-height: 100vh; margin: 0; background: var(--bg); color: var(--text); font: 1.0625rem/1.6 var(--font); }
+main { flex: 1; }
+main:focus { outline: none; }
+.wrap { width: 100%; max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
+h1 { margin: 0 0 1rem; font-size: 2rem; letter-spacing: -.015em; }
+h2 { margin: 2.5rem 0 .75rem; font-size: 1.375rem; letter-spacing: -.005em; }
+h3 { margin: 1.75rem 0 .5rem; font-size: 1.0625rem; }
+p, ul, ol, dl, pre, .table { margin: 0 0 1rem; }
+li { margin: .25rem 0; }
+a { color: var(--link); text-underline-offset: .15em; }
+a:focus-visible, pre:focus-visible, .table:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; border-radius: 2px; }
+code, pre { font-family: var(--mono); font-size: .875em; }
+code { overflow-wrap: anywhere; }
+:not(pre) > code { padding: .1em .3em; background: var(--code); border-radius: 4px; }
+pre { overflow-x: auto; padding: .875rem 1rem; background: var(--code); border: 1px solid var(--border); border-radius: 6px; line-height: 1.55; }
+pre code { overflow-wrap: normal; }
+.skip { position: absolute; left: -999rem; }
+.skip:focus { left: 1rem; top: .5rem; z-index: 1; padding: .5rem .75rem; background: var(--bg); }
+
+.top { border-bottom: 1px solid var(--border); }
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; padding-top: .375rem; padding-bottom: .375rem; }
+.top a { display: inline-flex; align-items: center; min-height: 2.75rem; color: inherit; text-decoration: none; }
+.top nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.top nav a:hover, .top nav [aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--accent); text-underline-offset: .4em; }
+.brand { gap: .625rem; font-size: 1.125rem; font-weight: 700; }
+
+.bottom { margin-top: 4rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .9375rem; }
+.bottom .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 2rem; padding-top: 1.25rem; padding-bottom: 1.25rem; }
+.bottom p { margin: 0; }
+.bottom a { display: inline-block; padding: .5rem 0; }
+
+.shot { display: block; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 6px; background: #fff; }
+
+.intro { display: grid; gap: 2rem 3.5rem; padding-top: 3rem; padding-bottom: 3.5rem; }
+.intro h1 { font-size: clamp(2rem, 1.2rem + 2.6vw, 2.875rem); line-height: 1.1; }
+.intro p { max-width: 34rem; font-size: 1.125rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.button { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .5rem 1.125rem; border: 1px solid var(--accent); border-radius: 6px; background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; }
+.button:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.button.plain { background: none; border-color: var(--muted); color: var(--text); }
+.button.plain:hover { background: var(--band); }
+
+.part { width: calc(100% - 2.5rem); max-width: 65.5rem; padding: 3rem 0; border-top: 1px solid var(--border); }
+.part > h2:first-child, .part > div > h2:first-child { margin-top: 0; font-size: 1.625rem; }
+.part > p { max-width: 42rem; }
+.split { display: grid; gap: 1.5rem 3.5rem; align-items: start; }
+.features { display: grid; gap: 1.25rem 3.5rem; margin: 1.5rem 0 0; }
+.features dt { font-weight: 700; }
+.features dd { margin: .125rem 0 0; color: var(--muted); }
+
+/* The questions are laid out as the thing being described: a comment thread. */
+.thread, .thread ul { margin: 0; padding: 0; list-style: none; }
+.thread { max-width: 46rem; }
+.thread li { margin: 0; padding-top: 1.25rem; }
+.thread ul { margin-top: 0; margin-left: .25rem; padding-left: 1.25rem; border-left: 2px solid var(--thread); }
+.thread h3 { margin: 0 0 .25rem; }
+.thread p { margin: 0; }
+.thread ul li { padding-top: .5rem; }
+
+.docs { display: grid; gap: 1.5rem 3.5rem; padding-top: 1.5rem; }
+.docs > * { min-width: 0; }
+.docs-nav ul { margin: 0; padding: 0; list-style: none; }
+.docs-nav li { margin: 0; }
+.docs-nav a { display: block; padding: .375rem 0; color: inherit; text-decoration: none; }
+.docs-nav a:hover { text-decoration: underline; }
+.docs-nav [aria-current] { font-weight: 700; color: var(--link); }
+.docs-nav > ul > li > ul { display: none; margin: 0 0 .5rem; padding-left: .875rem; border-left: 2px solid var(--thread); font-size: .9375rem; }
+.docs-nav ul ul a { padding: .25rem 0; color: var(--muted); }
+.docs-nav > ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; padding-bottom: .75rem; border-bottom: 1px solid var(--border); }
+.docs-nav > ul > li > a { min-height: 2.75rem; padding: .625rem 0; }
+.prose { max-width: 44rem; }
+.prose .shot { margin: 1.5rem 0; }
+.prose.page { max-width: 68rem; padding-top: 3rem; }
+.index dt { font-weight: 700; }
+.index dd { margin: 0 0 1rem; color: var(--muted); }
+.after { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); }
+.table { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .9375rem; }
+th, td { padding: .5rem .75rem .5rem 0; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+td code { overflow-wrap: normal; }
+
+@media (min-width: 52rem) {
+  .intro { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+  .split { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .features { grid-template-columns: 1fr 1fr; }
+  .docs { grid-template-columns: 13rem minmax(0, 1fr); padding-top: 2.5rem; }
+  .docs-nav > ul { display: block; padding: 0; border: 0; }
+  .docs-nav > ul > li > a { min-height: 0; padding: .375rem 0; }
+  .docs-nav > ul > li > ul { display: block; }
+  td:first-child code { white-space: nowrap; }
+}

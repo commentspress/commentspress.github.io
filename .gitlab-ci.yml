@@ -1,0 +1,62 @@
+# The group variable RUNNER_MODE picks the runner. RUNNER_TAG has to be a literal
+# name, because tags: expands variables only one level deep.
+workflow:
+  rules:
+    - if: '$RUNNER_MODE == "self-linux"'
+      variables:
+        RUNNER_TAG: "self-linux"
+    - if: '$RUNNER_MODE == "hosted-medium"'
+      variables:
+        RUNNER_TAG: "saas-linux-medium-amd64"
+    - variables:
+        RUNNER_TAG: "saas-linux-small-amd64"
+
+default:
+  tags:
+    - $RUNNER_TAG
+  timeout: 10m
+
+stages:
+  - build
+  - check
+  - deploy
+
+.rules: &rules
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+
+build:
+  <<: *rules
+  stage: build
+  image:
+    name: ghcr.io/gohugoio/hugo:v0.163.3
+    entrypoint: [""]
+  script:
+    - hugo --minify --baseURL "$CI_PAGES_URL/"
+  artifacts:
+    paths:
+      - public
+    expire_in: 1 day
+
+links:
+  <<: *rules
+  stage: check
+  image: node:22-alpine
+  needs: [build]
+  script:
+    - node scripts/check.mjs public "$CI_PAGES_URL/"
+
+pages:
+  stage: deploy
+  image: alpine:3
+  needs: [build, links]
+  pages: true
+  script:
+    - ls public
+  artifacts:
+    paths:
+      - public
+    expire_in: 1 day
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'

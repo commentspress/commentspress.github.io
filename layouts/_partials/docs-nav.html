@@ -1,0 +1,11 @@
+{{- $here := . -}}
+<nav class="docs-nav" aria-label="Documentation">
+  <ul>
+  {{ range (site.GetPage "/docs").RegularPages.ByWeight }}
+    <li><a href="{{ .RelPermalink }}"{{ if eq . $here }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a>
+    {{ if eq . $here }}{{ with .Fragments.Headings }}{{ with (index . 0).Headings }}
+      <ul>{{ range . }}<li><a href="#{{ .ID }}">{{ .Title }}</a></li>{{ end }}</ul>
+    {{ end }}{{ end }}{{ end }}</li>
+  {{ end }}
+  </ul>
+</nav>
