@@ -4,7 +4,7 @@ weight: 10
 description: What to look at in the public demo, and the accounts to use.
 ---
 
-The demo is at [commentspress.atwebpages.com](http://commentspress.atwebpages.com/). It is a normal install with some sample comments. Everything in it is deleted and put back every three days, so feel free to post.
+The demo is at [commentspress.atwebpages.com](http://commentspress.atwebpages.com/). It is a normal install with some sample comments. Everything in it is deleted and put back every night, so feel free to post.
 
 ## As a reader
 
