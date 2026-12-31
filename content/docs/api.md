@@ -99,6 +99,10 @@ Errors have a code for your program and a message for people:
 { "error": { "code": "unauthorized", "message": "Authentication required." } }
 ```
 
-One address can send 60 changes a minute. After that the answer is `429` until the minute is over. The headers `X-RateLimit-Limit` and `X-RateLimit-Remaining` show where you are.
+One address can read 600 times and send 60 changes a minute. Guest comments, new accounts, contact messages and chats have lower limits. An admin can change all of them under **Settings**, **Limits**.
+
+Over the limit the answer is `429`, and `Retry-After` says how many seconds to wait. The headers `X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset` show where you are.
+
+For visitors who are not signed in, the list of comments has an `ETag`. Send it back in `If-None-Match`, and the answer is an empty `304` when nothing has changed. Browsers do this themselves.
 
 For ready-made components, see [React](react.md) and [Vue](vue.md).

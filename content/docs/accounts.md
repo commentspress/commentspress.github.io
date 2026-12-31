@@ -38,6 +38,10 @@ A button for the service then appears on the sign-in page and in the comments. T
 - GitHub: [Developer settings](https://github.com/settings/developers), as an OAuth app
 - Microsoft: [Entra admin center](https://entra.microsoft.com/), under app registrations. Add the optional claims `email` and `xms_edov` to the ID token, or nobody can sign in.
 
+The ID and secret are entered once. After that the page only shows how the ID ends. To change them, remove them and enter new ones.
+
+Some hosts, mostly on free plans, block connections to other servers, and then nobody can sign in this way. **Check the connection** on the same page tells you. When a sign-in fails, the window says why.
+
 Someone who already has an account with the same email address gets that account, provided the service has checked the address.
 
 ## Blocking someone

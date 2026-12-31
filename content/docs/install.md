@@ -48,6 +48,14 @@ php install/cli.php --driver=sqlite --sqlite=/home/you/data/comments.sqlite \
 
 Each release has a Softaculous package for hosting companies, the file with `softaculous` in its name. The server's administrator unpacks it into `/var/softaculous/` and adds `commentspress` under **Add Custom Scripts**. Customers can then install, upgrade, clone and remove CommentsPress from their hosting panel. It uses MySQL or MariaDB.
 
+## Redis or Memcached
+
+You need neither. If your host has one, choose it under **Settings**, **Cache**, and enter its address or socket. PHP needs the `redis` or `memcached` extension. CommentsPress then keeps the comments that visitors read, and the counts for its limits, in that server. If the server stops answering, the site goes on without it.
+
+## Behind a proxy
+
+If your site is behind a proxy such as Cloudflare, enter the proxy's addresses under **Settings**, **Limits**. Otherwise all your visitors seem to have the same address and share one limit.
+
 ## Nginx and other servers
 
 On Apache and LiteSpeed the included `.htaccess` files send API requests to the right place and keep private folders private. Other servers ignore those files, so you have to do both yourself. For nginx:
