@@ -24,4 +24,4 @@ Sign in at the [demo's sign-in page](http://commentspress.atwebpages.com/account
 
 With the admin account, approve or reject a comment under **Comments** and look at the reported one under **Flagged**. **Sites** has the code to paste into a page.
 
-Settings and accounts cannot be changed in the demo. [Install your own copy](install.md) to try those.
+Apart from the allowed websites, settings and accounts cannot be changed in the demo. It also has lower limits than a new install and holds 1000 records at most. [Install your own copy](install.md) to try those.
