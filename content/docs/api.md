@@ -103,6 +103,8 @@ One address can read 600 times and send 60 changes a minute. Guest comments, new
 
 Over the limit the answer is `429`, and `Retry-After` says how many seconds to wait. The headers `X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset` show where you are.
 
+On a site that asks for confirmed email addresses, a new account gets a `403` with the code `email_unconfirmed` until it has confirmed its own. `POST /api/v1/auth/confirmation` with the account's token sends the email again.
+
 For visitors who are not signed in, the list of comments has an `ETag`. Send it back in `If-None-Match`, and the answer is an empty `304` when nothing has changed. Browsers do this themselves.
 
 For ready-made components, see [React](react.md) and [Vue](vue.md).
